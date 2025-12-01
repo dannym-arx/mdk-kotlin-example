@@ -37,6 +37,9 @@ android {
         compose true
     }
     buildToolsVersion '36.1.0'
+    packagingOptions {
+        pickFirst 'lib/**/libjnidispatch.so'
+    }
 }
 
 dependencies {
@@ -49,7 +52,9 @@ dependencies {
     implementation libs.androidx.compose.ui.tooling.preview
     implementation libs.androidx.compose.material3
     implementation libs.bouncycastle.bcprov
-    implementation "net.java.dev.jna:jna:5.13.0@aar"
+    implementation "net.java.dev.jna:jna:5.14.0@aar"
+    implementation "com.github.dannym-arx:mdk-kotlin:4e2c5a8d8f@aar"
+
     testImplementation libs.junit
     androidTestImplementation libs.androidx.junit
     androidTestImplementation libs.androidx.espresso.core

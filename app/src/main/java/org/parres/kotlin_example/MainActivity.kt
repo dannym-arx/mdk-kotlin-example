@@ -42,6 +42,7 @@ import kotlinx.coroutines.withContext
 import org.bouncycastle.crypto.ec.CustomNamedCurves
 import org.bouncycastle.crypto.params.ECDomainParameters
 import org.parres.kotlin_example.ui.theme.KotlinTheme
+import build.marmot.mdk.*
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,7 +50,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val dbPath = File(filesDir, "db.db")
-        val mdk = uniffi.mdk_uniffi.newMdk(dbPath.absolutePath)
+        val mdk = newMdk(dbPath.absolutePath)
         Log.d(TAG, "MDK instance ready at ${dbPath.absolutePath}")
 
         setContent {
@@ -71,12 +72,12 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun KeyPackageScreen(
     modifier: Modifier = Modifier,
-    mdk: uniffi.mdk_uniffi.MdkInterface? = null
+    mdk: MdkInterface? = null
 ) {
     var privateKeyHex by rememberSaveable { mutableStateOf("") }
     var publicKey by rememberSaveable { mutableStateOf("") }
     var relayInput by rememberSaveable { mutableStateOf("wss://relay.example.com") }
-    var result by remember { mutableStateOf<uniffi.mdk_uniffi.KeyPackageResult?>(null) }
+    var result by remember { mutableStateOf<KeyPackageResult?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var isLoading by remember { mutableStateOf(false) }
     var isGeneratingKeys by remember { mutableStateOf(false) }
